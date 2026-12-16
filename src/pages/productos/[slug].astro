@@ -1,0 +1,116 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import { productos, crearSlug } from "../../data/productos.js";
+
+export function getStaticPaths() {
+  return productos.map((producto) => ({
+    params: { slug: crearSlug(producto.nombre) },
+    props: { producto },
+  }));
+}
+
+const { producto } = Astro.props;
+---
+
+<Layout titulo={producto.nombre}>
+  <main class="detalle-producto">
+    <a href="/productos" class="volver">
+      ← Volver al catálogo
+    </a>
+
+    <section class="producto">
+      <img
+        src={producto.imagen}
+        alt={producto.nombre}
+        class="imagen"
+      />
+
+      <div class="informacion">
+        <span class="categoria">{producto.categoria}</span>
+
+        <h1>{producto.nombre}</h1>
+
+        <p class="descripcion">
+          {producto.descripcion}
+        </p>
+
+        <p class="precio">
+          ${producto.precio.toFixed(2)}
+        </p>
+
+        <a href="/productos" class="boton">
+          Ver otros productos
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .detalle-producto {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 24px;
+  }
+
+  .volver {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--principal);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .producto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 30px;
+    border-radius: var(--radio);
+    background: var(--tarjeta);
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+  }
+
+  .imagen {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: var(--radio);
+  }
+
+  .informacion h1 {
+    margin: 12px 0;
+  }
+
+  .categoria {
+    color: var(--principal);
+    font-weight: 700;
+  }
+
+  .descripcion {
+    line-height: 1.7;
+    color: var(--suave);
+  }
+
+  .precio {
+    font-size: 28px;
+    font-weight: 800;
+  }
+
+  .boton {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: var(--principal);
+    color: white;
+    text-decoration: none;
+  }
+
+  @media (max-width: 700px) {
+    .producto {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,11 +1,11 @@
+
 ---
-// ProductCard.astro · Tarjeta REUTILIZABLE de producto
-// Se escribe UNA vez y se usa para los 6 productos (o 600).
-// Recibe los datos por props desde la página que la usa.
+import { crearSlug } from "../data/productos.js";
+
 const { nombre, categoria, precio, imagen, descripcion } = Astro.props;
 
-// toFixed(2) siempre muestra dos decimales: 45 → "45.00"
 const precioTexto = `$${precio.toFixed(2)}`;
+const enlaceProducto = `/productos/${crearSlug(nombre)}`;
 ---
 
 <article class="tarjeta">
@@ -18,13 +18,12 @@ const precioTexto = `$${precio.toFixed(2)}`;
 
     <div class="pie-tarjeta">
       <strong class="precio">{precioTexto}</strong>
-      <button class="boton" type="button">Agregar</button>
+      <a class="boton" href={enlaceProducto}>Ver detalles</a>
     </div>
   </div>
 </article>
 
 <style>
-  /* Flexbox en columna: el pie de la tarjeta siempre queda abajo */
   .tarjeta {
     background: var(--tarjeta);
     border-radius: var(--radio);
@@ -78,5 +77,19 @@ const precioTexto = `$${precio.toFixed(2)}`;
   .precio {
     font-size: 1.3rem;
     color: var(--principal);
+  }
+
+  .boton {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: var(--principal);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .boton:hover {
+    opacity: 0.85;
   }
 </style>

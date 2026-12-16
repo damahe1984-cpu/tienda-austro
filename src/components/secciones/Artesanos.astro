@@ -1,16 +1,20 @@
+
 ---
 const talleres = [
   {
+    slug: "manos-de-chordeleg",
     nombre: "Manos de Chordeleg",
     ciudad: "Chordeleg",
     especialidad: "Filigrana artesanal",
   },
   {
+    slug: "tejidos-de-gualaceo",
     nombre: "Tejidos de Gualaceo",
     ciudad: "Gualaceo",
     especialidad: "Macanas y textiles tradicionales",
   },
   {
+    slug: "paja-toquilla-de-sigsig",
     nombre: "Paja Toquilla de Sígsig",
     ciudad: "Sígsig",
     especialidad: "Sombreros tejidos a mano",
@@ -27,6 +31,9 @@ const talleres = [
           <h3>{taller.nombre}</h3>
           <p class="ciudad">{taller.ciudad}</p>
           <p>{taller.especialidad}</p>
+          <a class="ver-mas" href={`/artesanos/${taller.slug}`}>
+            Conocer más →
+          </a>
         </article>
       ))
     }
@@ -60,5 +67,17 @@ const talleres = [
     margin-bottom: 8px;
     color: var(--principal);
     font-weight: 700;
+  }
+
+  .ver-mas {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--principal);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .ver-mas:hover {
+    text-decoration: underline;
   }
 </style>

@@ -1,0 +1,74 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import { talleres } from "../../data/artesanos.js";
+
+export function getStaticPaths() {
+  return talleres.map((taller) => ({
+    params: { slug: taller.slug },
+    props: { taller },
+  }));
+}
+
+const { taller } = Astro.props;
+---
+
+<Layout titulo={taller.nombre}>
+  <main class="detalle-artesano">
+    <a href="/#artesanos" class="volver">← Volver a artesanos</a>
+
+    <section class="contenido">
+      <span class="etiqueta">Artesanía del Austro</span>
+      <h1>{taller.nombre}</h1>
+      <h2>{taller.ciudad}</h2>
+      <p class="especialidad">{taller.especialidad}</p>
+      <p>{taller.descripcion}</p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .detalle-artesano {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 24px;
+  }
+
+  .volver {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--principal);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .contenido {
+    padding: 40px;
+    border-radius: var(--radio);
+    background: var(--tarjeta);
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+  }
+
+  .etiqueta {
+    color: var(--principal);
+    font-weight: 700;
+  }
+
+  h1 {
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    margin-top: 0;
+    color: var(--principal);
+  }
+
+  .especialidad {
+    font-weight: 700;
+  }
+
+  p {
+    line-height: 1.7;
+    color: var(--suave);
+  }
+</style>
