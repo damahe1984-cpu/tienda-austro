@@ -1,0 +1,64 @@
+---
+const talleres = [
+  {
+    nombre: "Manos de Chordeleg",
+    ciudad: "Chordeleg",
+    especialidad: "Filigrana artesanal",
+  },
+  {
+    nombre: "Tejidos de Gualaceo",
+    ciudad: "Gualaceo",
+    especialidad: "Macanas y textiles tradicionales",
+  },
+  {
+    nombre: "Paja Toquilla de Sígsig",
+    ciudad: "Sígsig",
+    especialidad: "Sombreros tejidos a mano",
+  },
+];
+---
+
+<section class="seccion" id="artesanos" aria-labelledby="artesanos-titulo">
+  <h2 id="artesanos-titulo">Nuestros artesanos</h2>
+  <div class="talleres">
+    {
+      talleres.map((taller) => (
+        <article class="taller">
+          <h3>{taller.nombre}</h3>
+          <p class="ciudad">{taller.ciudad}</p>
+          <p>{taller.especialidad}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .talleres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .taller {
+    padding: 24px;
+    border-radius: var(--radio);
+    background: var(--tarjeta);
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+  }
+
+  h3 {
+    margin: 0 0 8px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--suave);
+  }
+
+  .ciudad {
+    margin-bottom: 8px;
+    color: var(--principal);
+    font-weight: 700;
+  }
+</style>

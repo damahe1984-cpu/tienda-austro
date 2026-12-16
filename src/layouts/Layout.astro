@@ -1,8 +1,8 @@
 ---
 // =========================================================
 // Layout.astro · El "molde" que comparten TODAS las páginas
-// Aquí va lo que se repite: <head>, encabezado y pie.
-// Cada página solo envía su contenido a través del <slot />.
+// Semana 8: Header + slot + Footer
+// Semana 9: la página se divide en ZONAS con grid-template-areas
 // =========================================================
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -23,7 +23,7 @@ const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" }
   <body>
     <Header />
 
-    <main class="contenedor">
+    <main class="contenido">
       <!-- Aquí "cae" el contenido de cada página -->
       <slot />
     </main>
@@ -49,12 +49,47 @@ const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" }
     box-sizing: border-box;
   }
 
+  html {
+    scroll-behavior: smooth; /* las anclas (#ceramica) se desplazan suave */
+    scroll-padding-top: 16px;
+  }
+
+  /* SEMANA 9 · La página completa dividida en 3 zonas con nombre.
+     grid-template-rows: auto 1fr auto → el pie SIEMPRE queda abajo,
+     aunque la página tenga poco contenido. */
   body {
     margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-areas:
+      "encabezado"
+      "contenido"
+      "pie";
+    grid-template-rows: auto 1fr auto;
+    /* minmax(0, 1fr): la columna nunca crece más que la pantalla.
+       Sin esto, en el celular un texto largo estira la grilla y aparece
+       scroll horizontal. */
+    grid-template-columns: minmax(0, 1fr);
     font-family: system-ui, "Segoe UI", Arial, sans-serif;
     background: var(--fondo);
     color: var(--texto);
     line-height: 1.6;
+  }
+
+  .encabezado {
+    grid-area: encabezado;
+  }
+
+  .contenido {
+    grid-area: contenido;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+
+  .pie {
+    grid-area: pie;
   }
 
   h1,
@@ -69,10 +104,14 @@ const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" }
     display: block;
   }
 
-  .contenedor {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 24px 20px 48px;
+  /* Cada sección de una página: separación vertical uniforme */
+  .seccion {
+    margin-bottom: 56px;
+  }
+
+  .seccion > h2 {
+    font-size: 1.6rem;
+    margin: 0 0 18px;
   }
 
   /* Sistema de maquetación del catálogo: CSS Grid.

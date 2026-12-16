@@ -65,7 +65,7 @@ export const productos = [
   {
     id: 7,
     nombre: "Chanclas Havaianas Slim Lila Pastel",
-    categoria: "Calzado",
+    categoria: "Accesorios",
     precio: 10.0 / 1.15,
     imagen: "/img/havaianas.jpg",
     descripcion: "Chanclas Havaianas Slim Lila Pastel, cómodas y resistentes para el verano.",
@@ -74,7 +74,7 @@ export const productos = [
   {
     id: 8,
     nombre: "Estatua de cabra Huichol",
-    categoria: "Figura",
+    categoria: "Accesorios",
     precio: 12.75 / 1.15,
     imagen: "/img/figura1.png",
     descripcion: "Estatua de cabra Huichol, hecha a mano con cuentas de colores y alambre.",
@@ -83,10 +83,25 @@ export const productos = [
   {
     id: 9,
     nombre: "Juego de Esferas Chaquira",
-    categoria: "Juguetes",
+    categoria: "Accesorios",
     precio: 5.0/ 1.15,
     imagen: "/img/esferas.png",
     descripcion: "Juguete de esferas de chaquira, hecho a mano con cuentas de colores y alambre.",
     destacado: true,
   },
 ];
+
+// Convierte un texto en un "slug" para usarlo como id o ruta:
+// "Cerámica" → "ceramica" · "Joyería" → "joyeria"
+export function crearSlug(texto) {
+  return texto
+    .normalize("NFD") // separa la tilde de la letra: "é" → "e" + "´"
+    .replace(/[\u0300-\u036f]/g, "") // borra las tildes
+    .toLowerCase()
+    .replaceAll(" ", "-");
+}
+
+// Lista de categorías SIN repetir, sacada de los productos.
+// new Set() elimina los duplicados: si agregas un producto con una
+// categoría nueva, aparece sola en la barra lateral.
+export const categorias = [...new Set(productos.map((p) => p.categoria))];

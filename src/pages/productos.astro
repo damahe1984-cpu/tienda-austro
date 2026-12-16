@@ -1,15 +1,93 @@
 ---
 // productos.astro · Catálogo completo → ruta "/productos"
+// SEMANA 9: página con BARRA LATERAL + CONTENIDO PRINCIPAL dividido por secciones.
 import Layout from "../layouts/Layout.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { productos } from "../data/productos.js";
+import Sidebar from "../components/Sidebar.astro";
+import { productos, categorias, crearSlug } from "../data/productos.js";
 ---
 
 <Layout titulo="Productos" descripcion="Catálogo completo de artesanías de Tienda Austro">
-  <h1>Catálogo</h1>
-  <p class="contador">Mostrando {productos.length} productos</p>
+  <div class="catalogo">
+    <header class="titulo-catalogo">
+      <h1>Catálogo</h1>
+      <p class="contador">Mostrando {productos.length} productos en {categorias.length} categorías</p>
+    </header>
 
-  <div class="grilla">
-    {productos.map((producto) => <ProductCard {...producto} />)}
+    <Sidebar />
+
+    <div class="principal">
+      {
+        categorias.map((cat) => (
+          <section class="seccion" id={crearSlug(cat)}>
+            <h2>{cat}</h2>
+            <div class="grilla">
+              {productos
+                .filter((p) => p.categoria === cat)
+                .map((producto) => (
+                  <ProductCard {...producto} />
+                ))}
+            </div>
+            <a class="volver-arriba" href="#">Volver arriba</a>
+          </section>
+        ))
+      }
+    </div>
   </div>
 </Layout>
+
+<style>
+  /* El título ocupa ambas columnas; la barra queda a la izquierda del catálogo. */
+  .catalogo {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-areas:
+      "titulo titulo"
+      "lateral principal";
+    gap: 8px 32px;
+    align-items: start;
+  }
+
+  .titulo-catalogo {
+    grid-area: titulo;
+  }
+
+  .catalogo :global(.lateral) {
+    grid-area: lateral;
+  }
+
+  .principal {
+    grid-area: principal;
+    min-width: 0; /* evita que la grilla empuje el ancho de la columna */
+  }
+
+  .contador {
+    color: var(--suave);
+    margin-top: -8px;
+    margin-bottom: 16px;
+  }
+
+  .volver-arriba {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--principal);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .volver-arriba:hover {
+    text-decoration: underline;
+  }
+
+  /* Celular: UNA columna. Solo cambiamos el "dibujo" de las áreas. */
+  @media (max-width: 800px) {
+    .catalogo {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "titulo"
+        "lateral"
+        "principal";
+      row-gap: 24px;
+    }
+  }
+</style>

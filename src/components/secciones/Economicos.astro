@@ -1,0 +1,14 @@
+---
+// Economicos.astro · Los tres productos de menor precio
+import ProductCard from "../ProductCard.astro";
+import { productos } from "../../data/productos.js";
+
+const economicos = [...productos].sort((a, b) => a.precio - b.precio).slice(0, 3);
+---
+
+<section class="seccion" id="economicos">
+  <h2>Lo más económico</h2>
+  <div class="grilla">
+    {economicos.map((producto) => <ProductCard {...producto} />)}
+  </div>
+</section>

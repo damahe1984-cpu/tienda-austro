@@ -1,96 +1,21 @@
 ---
+// index.astro · Página de inicio → ruta "/"
+// SEMANA 9: la página se arma por SECCIONES. Cada sección es su propio
+// componente, así el archivo se lee como un índice de la página.
 import Layout from "../layouts/Layout.astro";
-import ProductCard from "../components/ProductCard.astro";
-import { productos } from "../data/productos.js";
-
-const destacados = productos.filter((producto) => producto.destacado);
+import Hero from "../components/secciones/Hero.astro";
+import Destacados from "../components/secciones/Destacados.astro";
+import Categorias from "../components/secciones/Categorias.astro";
+import Artesanos from "../components/secciones/Artesanos.astro";
+import Beneficios from "../components/secciones/Beneficios.astro";
+import Llamado from "../components/secciones/Llamado.astro";
 ---
 
 <Layout titulo="Inicio">
-  <section class="portada">
-    <p class="sobrelinea">Hecho a mano en el Austro ecuatoriano</p>
-    <h1>Artesanías con identidad y tradición</h1>
-    <p>
-      Descubre piezas únicas elaboradas por artesanos de Cuenca y sus alrededores.
-      Cada producto lleva consigo una historia y el trabajo de nuestras comunidades.
-    </p>
-    <a class="boton" href="/productos">Explorar productos</a>
-  </section>
-
-  <section class="seleccion" aria-labelledby="destacados-titulo">
-    <div class="encabezado-seccion">
-      <div>
-        <p class="sobrelinea">Nuestra selección</p>
-        <h2 id="destacados-titulo">Productos destacados</h2>
-      </div>
-      <a href="/productos">Ver todo el catálogo →</a>
-    </div>
-
-    <div class="grilla">
-      {destacados.map((producto) => <ProductCard {...producto} />)}
-    </div>
-  </section>
+  <Hero />
+  <Destacados />
+  <Categorias />
+  <Artesanos />
+  <Beneficios />
+  <Llamado />
 </Layout>
-
-<style>
-  .portada {
-    padding: clamp(32px, 7vw, 76px);
-    border-radius: var(--radio);
-    background: var(--paja);
-  }
-
-  .portada h1 {
-    max-width: 700px;
-    margin: 8px 0 16px;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-  }
-
-  .portada > p:not(.sobrelinea) {
-    max-width: 620px;
-    margin: 0 0 24px;
-    color: var(--suave);
-    font-size: 1.1rem;
-  }
-
-  .sobrelinea {
-    margin: 0;
-    color: var(--principal);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .seleccion {
-    margin-top: 48px;
-  }
-
-  .encabezado-seccion {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-
-  .encabezado-seccion h2 {
-    margin: 6px 0 0;
-  }
-
-  .encabezado-seccion > a {
-    color: var(--principal);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .encabezado-seccion > a:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 520px) {
-    .encabezado-seccion {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-  }
-</style>

@@ -6,9 +6,14 @@
 const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
 
 const enlaces = [
-  { texto: "Inicio", href: "/" },
+  { texto: "Bienvenida", href: "/#inicio" },
+  { texto: "Destacados", href: "/#destacados" },
+  { texto: "Categorías", href: "/#categorias" },
+  { texto: "Beneficios", href: "/#beneficios" },
+  { texto: "Llamado", href: "/#llamado" },
   { texto: "Productos", href: "/productos" },
   { texto: "Nosotros", href: "/nosotros" },
+  { texto: "Contacto", href: "/contacto" },
 ];
 ---
 
@@ -69,6 +74,7 @@ const enlaces = [
 
   .menu {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin: 0;
     padding: 0;
@@ -93,6 +99,10 @@ const enlaces = [
       align-items: flex-start;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .barra nav {
+      width: 100%;
     }
 
     .menu a {
